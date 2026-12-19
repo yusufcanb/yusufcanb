@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: #24211d;
+  background: #faf8f3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+header { padding-block: clamp(2.5rem, 9vw, 6rem) 2rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.7rem, 10vw, 6rem); font-weight: 720; line-height: 1.05; letter-spacing: -.06em; }
+h2 { font-size: 1.6rem; }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.intro { margin-top: 1rem; font-size: 1.15rem; }
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #c8c0b3;
+  border-radius: .75rem;
+}
+button {
+  margin-top: 1rem;
+  padding: .55rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  color: #faf8f3;
+  background: #24211d;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #493c32; }
+:focus-visible { outline: 3px solid #4058a0; outline-offset: 4px; }
+.palette { margin-top: .5rem; font-size: .9rem; }
+.art {
+  --field: #e6a845;
+  --disc: #272e24;
+  --bar: #a64c32;
+  --strip: #f0dfb8;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--field);
+}
+.art[data-palette="tide"] { --field: #a8c9c4; --disc: #193b59; --bar: #3b7268; --strip: #edf2d6; }
+.art[data-palette="dusk"] { --field: #dfabac; --disc: #402948; --bar: #78445d; --strip: #f9d482; }
+.art span { position: absolute; }
+.art span:nth-child(1) { width: 52%; aspect-ratio: 1; border-radius: 50%; left: 10%; top: 12%; background: var(--disc); }
+.art span:nth-child(2) { width: 40%; height: 75%; right: 8%; bottom: 0; background: var(--bar); }
+.art span:nth-child(3) { width: 62%; height: 13%; left: 0; bottom: 14%; background: var(--strip); }
+footer { padding-block: 1.5rem 2.5rem; }
+a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 38rem) { .experiment { grid-template-columns: 1fr; } }

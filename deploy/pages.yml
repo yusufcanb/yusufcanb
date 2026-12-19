@@ -1,0 +1,47 @@
+# Template: copy this file into the deployment repo's .github/workflows/.
+name: Publish creative site
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch approved site source
+        uses: actions/checkout@v6
+        with:
+          repository: yusufcanb/yusufcanb
+          ref: master
+          path: source
+          sparse-checkout: site
+          persist-credentials: false
+      - name: Check that the site can be packaged
+        run: |
+          test -f source/site/index.html
+          test -z "$(find source/site -type l -print -quit)"
+      - name: Upload site only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: source/site
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
